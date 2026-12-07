@@ -50,7 +50,7 @@ class MainActivity : LoadingActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         try {
             super.onCreate(savedInstanceState)
-            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)windowwindowwindowwindow
+            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
 
             try {
                 BlackBoxCore.get().onBeforeMainActivityOnCreate(this)
