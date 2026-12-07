@@ -7,6 +7,7 @@ jobs:
     - uses: actions/checkout@v4
     - uses: actions/setup-java@v4
       with: { java-version: '17', distribution: 'temurin' }
+    - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
     - run: chmod +x gradlew && ./gradlew assembleDebug
     - uses: actions/upload-artifact@v4
       with: { name: my-vault-apk, path: app/build/outputs/apk/debug/*.apk }
