@@ -63,7 +63,26 @@ class MainActivity : LoadingActivity() {
             initViewPager()
             initFab()
             initToolbarSubTitle()
-
+val backToBrowserBtn = android.widget.TextView(this).apply {
+            text = "🌐 Browser"
+            textSize = 14f
+            setTextColor(android.graphics.Color.WHITE)
+            setBackgroundColor(android.graphics.Color.parseColor("#1A73E8"))
+            setPadding(28, 14, 28, 14)
+            setOnClickListener {
+                val intent = android.content.Intent(this@MainActivity, BrowserActivity::class.java)
+                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                startActivity(intent)
+            }
+        }
+        val params = android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
+        ).apply {
+            gravity = android.view.Gravity.BOTTOM or android.view.Gravity.END
+            setMargins(0, 0, 40, 180)
+        }
+        addContentView(backToBrowserBtn, params)
             
             checkStoragePermission()
 
